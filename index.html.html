@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مهام واختصاصات لجنة التميز</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6; /* A slightly darker gray for contrast */
+        }
+        .section-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .section-content {
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            max-height: 1000px;
+            opacity: 1;
+            overflow: hidden;
+        }
+        .section-content.collapsed {
+            max-height: 0;
+            opacity: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            margin-top: 0;
+        }
+        /* Styles for the modal */
+        .modal-overlay {
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+        .modal-overlay.opacity-100 {
+            opacity: 1;
+        }
+        .modal-container {
+            transition: transform 0.3s ease;
+            transform: scale(0.95);
+        }
+        .modal-container.scale-100 {
+            transform: scale(1);
+        }
+        /* Add pointer cursor to task rows */
+        .task-row {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- New Page Header -->
+    <header class="bg-teal-700 text-white shadow-md">
+        <div class="container mx-auto max-w-5xl p-4 text-center">
+            <h1 class="text-2xl font-bold">لجنة التميز بثانوية دار التوحيد</h1>
+        </div>
+    </header>
+
+    <!-- Main Content Container with max-width -->
+    <div id="report-content" class="container mx-auto max-w-5xl p-4 sm:p-6 lg:p-8 bg-white mt-4 rounded-lg shadow-lg">
+        <header class="mb-8">
+            <h2 class="text-3xl font-bold text-teal-700 border-r-4 border-teal-500 pr-4">مهام واختصاصات اللجنة</h2>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- Main Content: Tasks Table -->
+            <div class="lg:col-span-2 bg-gray-50 p-6 rounded-lg border">
+                <div class="bg-teal-600 text-white p-4 rounded-t-lg -m-6 mb-6">
+                    <h3 class="text-xl font-bold">مهام اللجنة (انقر على مهمة لتصدير تقرير)</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-right text-gray-600">
+                        <thead class="text-xs text-teal-800 uppercase bg-teal-100">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 w-16">م</th>
+                                <th scope="col" class="px-6 py-3">المهمة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Add .task-row class and data-task attribute to each row -->
+                            <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="إعداد الخطة التشغيلية للجنة، وربطها بمؤشرات القياس المؤسسي والتخصصي المعتمدة لديها، ووضع توصيات دورية مرتبطة بمؤشرات القياس لضمان التحسين المستمر.">
+                                <td class="px-6 py-4 font-medium text-gray-900">1</td>
+                                <td class="px-6 py-4">إعداد الخطة التشغيلية للجنة، وربطها بمؤشرات القياس المؤسسي والتخصصي المعتمدة لديها، ووضع توصيات دورية مرتبطة بمؤشرات القياس لضمان التحسين المستمر.</td>
+                            </tr>
+                            <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="إقرار ملفات دعم التميز المدرسي قبل رفعها لإدارة التعليم العامة.">
+                                <td class="px-6 py-4 font-medium text-gray-900">2</td>
+                                <td class="px-6 py-4">إقرار ملفات دعم التميز المدرسي قبل رفعها لإدارة التعليم العامة.</td>
+                            </tr>
+                            <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="إعداد خطط وتقويم الأداء الذاتي والتحقق من استيفاء المدرسة وفقًا لمعايير تقويم المدارس ومؤشراتها المعتمدة، والإشراف على تنفيذها، ووضع التوصيات التحسينية في ضوء نتائجها، ومتابعة التطوير والاستدامة فيها.">
+                                <td class="px-6 py-4 font-medium text-gray-900">3</td>
+                                <td class="px-6 py-4">إعداد خطط وتقويم الأداء الذاتي والتحقق من استيفاء المدرسة وفقًا لمعايير تقويم المدارس ومؤشراتها المعتمدة، والإشراف على تنفيذها، ووضع التوصيات التحسينية في ضوء نتائجها، ومتابعة التطوير والاستدامة فيها.</td>
+                            </tr>
+                             <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="تشجيع المعلمين على تبادل أفضل الممارسات لرفع التحصيل لدى الطالب، واقتراح التوصيات اللازمة في تطوير طرق التدريس وأساليب التقويم.">
+                                <td class="px-6 py-4 font-medium text-gray-900">4</td>
+                                <td class="px-6 py-4">تشجيع المعلمين على تبادل أفضل الممارسات لرفع التحصيل لدى الطالب، واقتراح التوصيات اللازمة في تطوير طرق التدريس وأساليب التقويم.</td>
+                            </tr>
+                            <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="إعداد استطلاعات قياس رضا المستفيدين من خدمات المدرسة، باستخدام استطلاعات التحصيل الدراسي للطلاب، وتحليل النتائج، ووضع التوصيات التحسينية.">
+                                <td class="px-6 py-4 font-medium text-gray-900">5</td>
+                                <td class="px-6 py-4">إعداد استطلاعات قياس رضا المستفيدين من خدمات المدرسة، باستخدام استطلاعات التحصيل الدراسي للطلاب، وتحليل النتائج، ووضع التوصيات التحسينية.</td>
+                            </tr>
+                             <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="رصد اتجاهات الطلاب نحو المدرسة، وتقديم التوصيات اللازمة إلى المدرسة.">
+                                <td class="px-6 py-4 font-medium text-gray-900">6</td>
+                                <td class="px-6 py-4">رصد اتجاهات الطلاب نحو المدرسة، وتقديم التوصيات اللازمة إلى المدرسة.</td>
+                            </tr>
+                             <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="تقديم الاقتراحات والدعم نحو تحول المدرسة إلى مؤسسة متعلمة ذاتيًا.">
+                                <td class="px-6 py-4 font-medium text-gray-900">7</td>
+                                <td class="px-6 py-4">تقديم الاقتراحات والدعم نحو تحول المدرسة إلى مؤسسة متعلمة ذاتيًا.</td>
+                            </tr>
+                             <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="دراسة الملاحظات على برامج التعليم والتعلم، وتقديم التوصيات اللازمة بشأنها.">
+                                <td class="px-6 py-4 font-medium text-gray-900">8</td>
+                                <td class="px-6 py-4">دراسة الملاحظات على برامج التعليم والتعلم، وتقديم التوصيات اللازمة بشأنها.</td>
+                            </tr>
+                             <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="دراسة ومراجعة وتقييم المقترحات التطويرية اللازمة بشأنها.">
+                                <td class="px-6 py-4 font-medium text-gray-900">9</td>
+                                <td class="px-6 py-4">دراسة ومراجعة وتقييم المقترحات التطويرية اللازمة بشأنها.</td>
+                            </tr>
+                             <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="دراسة الصعوبات والتحديات التي تواجه سير العمل في المدرسة وتقديم التوصيات.">
+                                <td class="px-6 py-4 font-medium text-gray-900">10</td>
+                                <td class="px-6 py-4">دراسة الصعوبات والتحديات التي تواجه سير العمل في المدرسة وتقديم التوصيات.</td>
+                            </tr>
+                             <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="المساهمة في نشر ثقافة التميز في المدرسة، ودعم وتشجيع المتميزين من منسوبي المدرسة من هيئة تعليمية وإدارية وطلابية.">
+                                <td class="px-6 py-4 font-medium text-gray-900">11</td>
+                                <td class="px-6 py-4">المساهمة في نشر ثقافة التميز في المدرسة، ودعم وتشجيع المتميزين من منسوبي المدرسة من هيئة تعليمية وإدارية وطلابية.</td>
+                            </tr>
+                             <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="العمل على إعداد وتطوير معايير جوائز التميز والحوافز لمنسوبي المدرسة.">
+                                <td class="px-6 py-4 font-medium text-gray-900">12</td>
+                                <td class="px-6 py-4">العمل على إعداد وتطوير معايير جوائز التميز والحوافز لمنسوبي المدرسة.</td>
+                            </tr>
+                             <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="دراسة تحسينية لتطوير مرافق المدرسة وأقسامها، وأساليب الإجراءات من منسوبيها.">
+                                <td class="px-6 py-4 font-medium text-gray-900">13</td>
+                                <td class="px-6 py-4">دراسة تحسينية لتطوير مرافق المدرسة وأقسامها، وأساليب الإجراءات من منسوبيها.</td>
+                            </tr>
+                             <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="تمثيل المدرسة في متابعة تنفيذ خطط الزيارات الإشرافية، التخصصية لتنفيذ عمليات دعم الأداء المدرسي من قبل مقدمي خدمات دعم التميز المدرسي في إدارات التعليم العامة.">
+                                <td class="px-6 py-4 font-medium text-gray-900">14</td>
+                                <td class="px-6 py-4">تمثيل المدرسة في متابعة تنفيذ خطط الزيارات الإشرافية، التخصصية لتنفيذ عمليات دعم الأداء المدرسي من قبل مقدمي خدمات دعم التميز المدرسي في إدارات التعليم العامة.</td>
+                            </tr>
+                             <tr class="task-row bg-white border-b hover:bg-teal-50" data-task="دراسة تقارير تقويم الأداء الخارجي للمدرسة الصادرة من هيئة تقويم التعليم والتدريب، وتحليل نتائجها واستثمارها في التخطيط لتطوير الأداء.">
+                                <td class="px-6 py-4 font-medium text-gray-900">15</td>
+                                <td class="px-6 py-4">دراسة تقارير تقويم الأداء الخارجي للمدرسة الصادرة من هيئة تقويم التعليم والتدريب، وتحليل نتائجها واستثمارها في التخطيط لتطوير الأداء.</td>
+                            </tr>
+                             <tr class="task-row bg-white hover:bg-teal-50" data-task="ترشيح المدرسة لحصولها لجوائز التميز على المستوى المحلي والإقليمي والعالمي، والرفع بتقرير المدرسة ما يلزم على اللجنة الإدارية.">
+                                <td class="px-6 py-4 font-medium text-gray-900">16</td>
+                                <td class="px-6 py-4">ترشيح المدرسة لحصولها لجوائز التميز على المستوى المحلي والإقليمي والعالمي، والرفع بتقرير المدرسة ما يلزم على اللجنة الإدارية.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sidebar with other sections -->
+            <div class="space-y-8">
+                 <div class="section-card bg-gray-50 p-6 rounded-lg border">
+                    <div class="section-header bg-teal-600 text-white p-4 rounded-t-lg -m-6 mb-6 flex justify-between items-center cursor-pointer">
+                        <h3 class="text-xl font-bold">أعضاء اللجنة</h3>
+                        <span class="toggle-icon text-2xl font-bold">-</span>
+                    </div>
+                    <div class="section-content">
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-center"><span class="w-2 h-2 bg-teal-500 rounded-full ml-3"></span><strong>مدير المدرسة:</strong><span class="mr-2">رئيس اللجنة</span></li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-teal-500 rounded-full ml-3"></span><strong>وكيل المدرسة:</strong><span class="mr-2">أعضاء</span></li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-teal-500 rounded-full ml-3"></span><strong>الموجه الطلابي:</strong><span class="mr-2">عضو</span></li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-teal-500 rounded-full ml-3"></span><strong>رائد النشاط:</strong><span class="mr-2">مقرراً للجنة</span></li>
+                            <li class="flex items-center"><span class="w-2 h-2 bg-teal-500 rounded-full ml-3"></span><strong>2-4 معلمين:</strong><span class="mr-2">أعضاء</span></li>
+                        </ul>
+                    </div>
+                </div>
+                 <div class="section-card bg-gray-50 p-6 rounded-lg border">
+                    <div class="section-header bg-teal-600 text-white p-4 rounded-t-lg -m-6 mb-6 flex justify-between items-center cursor-pointer">
+                        <h3 class="text-xl font-bold">هدف اللجنة</h3>
+                        <span class="toggle-icon text-2xl font-bold">-</span>
+                    </div>
+                    <div class="section-content">
+                        <p class="text-gray-700 leading-relaxed">
+                            إعداد الخطة التشغيلية للمدرسة، وتشجيع أفضل الممارسات بين منسوبيها لضمان النمو المؤسسي والتخصصي المدرسي، بما يسهم في تجويد العمليات النوعية والتعليمية والتنظيمية في المدرسة، والارتقاء بكفاءة الأداء المؤسسي المدرسي.
+                        </p>
+                    </div>
+                </div>
+                 <div class="section-card bg-gray-50 p-6 rounded-lg border">
+                    <div class="section-header bg-teal-600 text-white p-4 rounded-t-lg -m-6 mb-6 flex justify-between items-center cursor-pointer">
+                        <h3 class="text-xl font-bold">قواعد تشكيل اللجنة</h3>
+                        <span class="toggle-icon text-2xl font-bold">-</span>
+                    </div>
+                    <div class="section-content">
+                        <ul class="space-y-3 text-gray-700 list-disc list-inside">
+                            <li>يصدر مدير المدرسة قراراً بتشكيل اللجنة.</li>
+                            <li>يتم اختيار معلمين خبراء من قبل مدير المدرسة، أو معلمين منتخبين في حال عدم توفر الخبراء، أو معلمين مرشحين في حال عدم توفر المعلمين الخبراء والمنتخبين.</li>
+                        </ul>
+                    </div>
+                </div>
+                 <div class="section-card bg-gray-50 p-6 rounded-lg border">
+                    <div class="section-header bg-teal-600 text-white p-4 rounded-t-lg -m-6 mb-6 flex justify-between items-center cursor-pointer">
+                        <h3 class="text-xl font-bold">اجتماعات اللجنة</h3>
+                        <span class="toggle-icon text-2xl font-bold">-</span>
+                    </div>
+                    <div class="section-content">
+                        <ul class="space-y-3 text-gray-700 list-disc list-inside">
+                            <li>تعقد اللجنة اجتماعاتها بشكل دوري وتسجل اجتماعاتها في محاضر يوقعها الأعضاء.</li>
+                            <li>ولرئيس اللجنة دعوة اللجنة إلى اجتماعات طارئة وفق الحاجة، على ألا تتسبب هذه الاجتماعات في إرباك تفعيل اليوم الدراسي.</li>
+                            <li>توثق اجتماعات اللجنة بمحاضر و صور في سجل خاص متضمن التوصيات ومتابعة القرارات.</li>
+                            <li>يتم اتخاذ التوصية في أي موضوع يمكن للنقاش من خلال التصويت بالأغلبية وعند تساوي الأصوات يغلب الطرف الذي فيه الرئيس.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for adding recommendations -->
+    <div id="task-modal" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden">
+        <div class="modal-container bg-white w-full max-w-2xl rounded-lg shadow-xl">
+            <div class="bg-teal-600 text-white p-4 rounded-t-lg">
+                <h3 class="text-xl font-bold">إعداد تقرير للمهمة</h3>
+            </div>
+            <div class="p-6">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">المهمة المحددة:</label>
+                    <p id="modal-task-text" class="text-gray-700 bg-gray-100 p-3 rounded-md"></p>
+                </div>
+                <div class="mb-6">
+                    <label for="recommendations" class="block text-gray-700 text-sm font-bold mb-2">اكتب التوصيات هنا:</label>
+                    <textarea id="recommendations" rows="5" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" placeholder="أضف توصياتك..."></textarea>
+                </div>
+                <div class="flex items-center justify-end space-x-4 space-x-reverse">
+                    <button id="cancel-btn" class="bg-gray-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-gray-600 transition-colors">إلغاء</button>
+                    <button id="export-report-btn" class="bg-teal-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-teal-700 transition-colors">تصدير تقرير</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-gray-500 text-sm py-6">
+        تنفيذ وتصميم محمد مجممي
+    </footer>
+
+    <script>
+        // --- Modal Elements ---
+        const modal = document.getElementById('task-modal');
+        const modalContainer = modal.querySelector('.modal-container');
+        const modalTaskText = document.getElementById('modal-task-text');
+        const recommendationsTextarea = document.getElementById('recommendations');
+        const exportReportBtn = document.getElementById('export-report-btn');
+        const cancelBtn = document.getElementById('cancel-btn');
+        let currentTask = '';
+
+        // --- Function to open the modal ---
+        const openModal = (taskText) => {
+            currentTask = taskText;
+            modalTaskText.textContent = currentTask;
+            recommendationsTextarea.value = ''; // Clear previous text
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+                modalContainer.classList.add('scale-100');
+            }, 10);
+        };
+
+        // --- Function to close the modal ---
+        const closeModal = () => {
+            modal.classList.remove('opacity-100');
+            modalContainer.classList.remove('scale-100');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // Wait for animation to finish
+        };
+
+        // --- Add click event to all task rows ---
+        document.querySelectorAll('.task-row').forEach(row => {
+            row.addEventListener('click', () => {
+                const taskText = row.getAttribute('data-task');
+                openModal(taskText);
+            });
+        });
+
+        // --- Export Report Button Logic ---
+        exportReportBtn.addEventListener('click', () => {
+            const recommendations = recommendationsTextarea.value.trim();
+            if (recommendations === '') {
+                alert('الرجاء كتابة توصية قبل تصدير التقرير.');
+                return;
+            }
+
+            const now = new Date();
+            const dateTimeString = now.toLocaleString('ar-SA', { dateStyle: 'full', timeStyle: 'short' });
+
+            const reportHtml = `
+                <!DOCTYPE html>
+                <html lang="ar" dir="rtl">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>تقرير اجتماع لجنة التميز</title>
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+                    <style>
+                        body { 
+                            font-family: 'Cairo', sans-serif; 
+                            background-color: #f9fafb;
+                        }
+                        .report-container {
+                            max-width: 800px;
+                            margin: 2rem auto;
+                            padding: 2rem;
+                            background-color: white;
+                            border: 1px solid #e5e7eb;
+                            border-radius: 0.5rem;
+                            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+                        }
+                        .report-header {
+                            border-bottom: 2px solid #0d9488; /* teal-600 */
+                            padding-bottom: 1rem;
+                            margin-bottom: 1.5rem;
+                            text-align: center;
+                        }
+                        .report-header h1 {
+                            font-size: 1.875rem; /* text-3xl */
+                            font-weight: 700;
+                            color: #115e59; /* teal-800 */
+                        }
+                        .task-section p {
+                            background-color: #f3f4f6; /* gray-100 */
+                            padding: 1rem;
+                            border-radius: 0.375rem;
+                            border-right: 4px solid #14b8a6; /* teal-500 */
+                            margin-bottom: 1.5rem;
+                            line-height: 1.75;
+                        }
+                        .recommendations-section h2 {
+                            font-size: 1.25rem; /* text-xl */
+                            font-weight: 700;
+                            color: #0f766e; /* teal-700 */
+                            margin-bottom: 1rem;
+                        }
+                        .recommendations-content {
+                            white-space: pre-wrap; /* To respect newlines from textarea */
+                            background-color: #f9fafb; /* gray-50 */
+                            padding: 1rem;
+                            border-radius: 0.375rem;
+                            line-height: 1.75;
+                        }
+                        .report-footer {
+                            margin-top: 2rem;
+                            padding-top: 1rem;
+                            border-top: 1px solid #e5e7eb;
+                            text-align: center;
+                            font-size: 0.875rem; /* text-sm */
+                            color: #6b7280; /* gray-500 */
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="report-container">
+                        <div class="report-header">
+                            <h1>تقرير لجنة التميز</h1>
+                        </div>
+                        <div class="task-section">
+                            <p><strong>اجتمعت لجنة التميز فيما يخص:</strong> ${currentTask}</p>
+                        </div>
+                        <div class="recommendations-section">
+                            <h2>وأوصت بالتالي:</h2>
+                            <div class="recommendations-content">
+                                ${recommendations}
+                            </div>
+                        </div>
+                         <div class="report-footer">
+                            <p>${dateTimeString}</p>
+                            <p>تنفيذ وتصميم محمد مجممي</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob([reportHtml], { type: 'text/html' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'تقرير-مهمة-لجنة-التميز.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+
+            closeModal(); 
+        });
+
+        // --- Event listeners for closing the modal ---
+        cancelBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // --- Interactivity for Collapsible Sections ---
+        document.querySelectorAll('.section-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('.toggle-icon');
+                content.classList.toggle('collapsed');
+                icon.textContent = content.classList.contains('collapsed') ? '+' : '-';
+            });
+        });
+    </script>
+</body>
+</html>
